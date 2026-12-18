@@ -203,6 +203,194 @@
     background: rgba(255, 255, 255, 0.12);
     color: #fff;
   }
+  #harpHud {
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 20px;
+  }
+  .harp-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .hud-btn.active {
+    box-shadow: 0 0 14px var(--accent-glow);
+  }
+  #harpNoteLabel {
+    font-size: 12px;
+    color: var(--accent-tint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Sticker & Avatar Maker Modal */
+  .sticker-card {
+    max-width: 440px;
+    max-height: 92vh;
+  }
+  .sticker-body {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding-right: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+  }
+  .sticker-body::-webkit-scrollbar { width: 5px; }
+  .sticker-body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+  }
+  .sticker-preview-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .sticker-canvas-frame {
+    width: 188px;
+    height: 188px;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1.5px solid var(--glass-border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    background-image:
+      linear-gradient(45deg, rgba(255,255,255,0.09) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255,255,255,0.09) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.09) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.09) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    background-color: rgba(15, 23, 42, 0.65);
+  }
+  #stickerCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .stk-row-label {
+    font-size: 11.5px;
+    color: var(--text-sub);
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .stk-chars {
+    display: flex;
+    gap: 5px;
+    padding: 2px 1px;
+  }
+  .stk-char-btn {
+    flex: 1 1 0;
+    min-width: 38px;
+    max-width: 52px;
+    height: 48px;
+    border-radius: 13px;
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+  }
+  .stk-char-btn:active { transform: scale(0.92); }
+  .stk-char-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+  .stk-char-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .stk-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .stk-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(248, 250, 252, 0.9);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .stk-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-light);
+  }
+  .stk-bgs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .stk-bg-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.14s ease, border-color 0.15s ease;
+  }
+  .stk-bg-btn:active { transform: scale(0.9); }
+  .stk-bg-btn.active {
+    border-color: var(--accent-light);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+    transform: scale(1.06);
+  }
+  .stk-bg-btn[data-bg="transparent"] {
+    background-image:
+      linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+      linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+      linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+    background-size: 10px 10px;
+    background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+    background-color: #64748b;
+  }
+  .sticker-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .sticker-actions .primary-btn {
+    flex: 1;
+    height: 38px;
+    font-size: 13px;
+  }
+  .sticker-actions .ghost-btn {
+    height: 38px;
+    padding: 0 13px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(248, 250, 252, 0.9);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  @media (max-width: 480px) {
+    #harpHud { padding: 7px 11px; gap: 5px; }
+    .harp-controls .hud-btn { padding: 4px 10px; font-size: 11.5px; }
+    .sticker-canvas-frame { width: 174px; height: 174px; }
+    #freeSubDock { gap: 3px; padding: 4px 5px; }
+    #freeSubDock .sub-btn { padding: 0 7px; font-size: 11px; height: 29px; }
+  }
 
   /* Bottom Controls Stack */
   .bottom-stack {
@@ -817,10 +1005,14 @@
   <button type="button" class="hud-btn" id="btnWhackStart">开始挑战</button>
 </div>
 
-<!-- Mode HUD: Star Harp Music -->
+<!-- Mode HUD: Star Harp & Auto Music Box -->
 <div class="game-hud glass" id="harpHud">
-  <span id="harpNoteLabel">🎹 划过或点击树层弹奏</span>
-  <button type="button" class="hud-btn" id="btnTwinkle">🎵 跟弹《小星星》</button>
+  <span id="harpNoteLabel">🎹 划过树层自由弹奏，或开启自动八音盒</span>
+  <div class="harp-controls">
+    <button type="button" class="hud-btn" id="btnHarpAuto">▶ 自动演奏</button>
+    <button type="button" class="hud-btn secondary" id="btnTwinkle">🎵 跟弹《小星星》</button>
+    <button type="button" class="hud-btn secondary" id="btnHarpSong" title="切换曲目">⏭ 切歌</button>
+  </div>
 </div>
 
 <!-- Match-2 Blind-Box Memory Game Overlay -->
@@ -855,6 +1047,7 @@
   <div class="sub-dock glass" id="freeSubDock">
     <button type="button" class="sub-btn" id="btnCycleForm">🎄 星光树</button>
     <button type="button" class="sub-btn highlight" id="btnOpenSquish">🤏 揉捏</button>
+    <button type="button" class="sub-btn" id="btnOpenSticker">🎨 表情包</button>
     <button type="button" class="sub-btn" id="btnWind">🌬️ 摇树</button>
     <button type="button" class="sub-btn" id="btnDrop">⬇️ 散落</button>
     <button type="button" class="sub-btn" id="btnBurst">✨ 爆发</button>
@@ -925,6 +1118,51 @@
       <div class="reveal-tag" id="resultRank">👑 盲盒欧皇</div>
       <div class="score-grid" id="resultGrid"></div>
       <button type="button" class="primary-btn" id="resultReplayBtn">再来一局 🔥</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sticker & Avatar Maker Modal -->
+<div class="modal-backdrop" id="stickerModal" role="dialog" aria-modal="true" aria-labelledby="stickerModalTitle">
+  <div class="modal-card glass sticker-card">
+    <div class="modal-head">
+      <div class="modal-title" id="stickerModalTitle">🎨 表情包 / 头像工坊</div>
+      <button type="button" class="close-btn" data-close="stickerModal" aria-label="关闭">&times;</button>
+    </div>
+    <div class="sticker-body">
+      <div class="sticker-preview-wrap">
+        <div class="sticker-canvas-frame">
+          <canvas id="stickerCanvas" width="512" height="512"></canvas>
+        </div>
+      </div>
+
+      <div>
+        <div class="stk-row-label">选择造型</div>
+        <div class="stk-chars" id="stkChars"></div>
+      </div>
+
+      <div>
+        <div class="stk-row-label">样式与背景</div>
+        <div class="stk-chips" id="stkStyles" style="margin-bottom:8px;">
+          <button type="button" class="stk-chip active" data-style="card">方形表情包</button>
+          <button type="button" class="stk-chip" data-style="circle">圆形头像</button>
+          <button type="button" class="stk-chip" data-style="sticker">白边贴纸</button>
+        </div>
+        <div class="stk-bgs" id="stkBgs"></div>
+      </div>
+
+      <div>
+        <div class="stk-row-label">配文（留空即可导出纯净头像）</div>
+        <div style="display:flex;gap:6px;margin-bottom:7px;">
+          <input type="text" class="text-input" id="stickerTextInput" maxlength="14" value="收到！" placeholder="输入短文案（如：晚安 / 欧皇附体）" aria-label="表情包配文">
+          <button type="button" class="mini-btn ghost" id="btnStickerClear">清空</button>
+        </div>
+        <div class="stk-chips" id="stkPresets"></div>
+      </div>
+    </div>
+    <div class="sticker-actions">
+      <button type="button" class="primary-btn" id="btnStickerSave">💾 保存高清 PNG</button>
+      <button type="button" class="ghost-btn" id="btnStickerRandom">🎲 随机</button>
     </div>
   </div>
 </div>
@@ -1774,54 +2012,155 @@
   }
 
   // ==========================================
-  // MODE 4: 7-Tier Star Harp + Follow Songs
+  // MODE 4: 7-Tier Star Harp + Auto Music Box
   // ==========================================
+  // Each seq entry is [noteIndex (0=Do..6=Si, -1=rest), beats]
   const HARP_SONGS = [
-    { name: '小星星', notes: [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0] },
-    { name: '欢乐颂', notes: [2, 2, 3, 4, 4, 3, 2, 1, 0, 0, 1, 2, 2, 1, 1] },
-    { name: '铃儿响叮当', notes: [2, 2, 2, 2, 2, 2, 2, 4, 0, 1, 2] }
+    {
+      name: '小星星', bpm: 118,
+      seq: [
+        [0,1],[0,1],[4,1],[4,1],[5,1],[5,1],[4,2],
+        [3,1],[3,1],[2,1],[2,1],[1,1],[1,1],[0,2],
+        [4,1],[4,1],[3,1],[3,1],[2,1],[2,1],[1,2],
+        [4,1],[4,1],[3,1],[3,1],[2,1],[2,1],[1,2],
+        [0,1],[0,1],[4,1],[4,1],[5,1],[5,1],[4,2],
+        [3,1],[3,1],[2,1],[2,1],[1,1],[1,1],[0,2]
+      ]
+    },
+    {
+      name: '欢乐颂', bpm: 124,
+      seq: [
+        [2,1],[2,1],[3,1],[4,1],[4,1],[3,1],[2,1],[1,1],
+        [0,1],[0,1],[1,1],[2,1],[2,1.5],[1,0.5],[1,2],
+        [2,1],[2,1],[3,1],[4,1],[4,1],[3,1],[2,1],[1,1],
+        [0,1],[0,1],[1,1],[2,1],[1,1.5],[0,0.5],[0,2]
+      ]
+    },
+    {
+      name: '铃儿响叮当', bpm: 138,
+      seq: [
+        [2,1],[2,1],[2,2],[2,1],[2,1],[2,2],
+        [2,1],[4,1],[0,1.5],[1,0.5],[2,3],[-1,1],
+        [3,1],[3,1],[3,1.5],[3,0.5],[3,1],[2,1],[2,1],[2,0.5],[2,0.5],
+        [2,1],[1,1],[1,1],[2,1],[1,2],[4,2]
+      ]
+    },
+    {
+      name: '两只老虎', bpm: 126,
+      seq: [
+        [0,1],[1,1],[2,1],[0,1],[0,1],[1,1],[2,1],[0,1],
+        [2,1],[3,1],[4,2],[2,1],[3,1],[4,2],
+        [4,0.5],[5,0.5],[4,0.5],[3,0.5],[2,1],[0,1],
+        [4,0.5],[5,0.5],[4,0.5],[3,0.5],[2,1],[0,1],
+        [0,1],[4,1],[0,2],[0,1],[4,1],[0,2]
+      ]
+    }
   ];
   const harp = {
     guideOn: false,
+    autoPlay: false,
     songIdx: 0,
     step: 0,
+    autoStep: 0,
+    autoTimer: 0,
+    activeTier: -1,
+    activeGlow: 0,
     lastTier: -1,
     tierY: [0, 0, 0, 0, 0, 0, 0]
   };
 
-  function syncHarpButtonText() {
-    const song = HARP_SONGS[harp.songIdx];
-    document.getElementById('btnTwinkle').textContent = harp.guideOn
-      ? `⏹️ 停止《${song.name}》`
-      : `🎵 跟弹《${song.name}》`;
+  function getPlayableNotes(song) {
+    return song.seq.filter((item) => item[0] >= 0).map((item) => item[0]);
   }
 
-  function triggerHarpTier(tier) {
+  function stopHarpAuto() {
+    harp.autoPlay = false;
+    harp.autoTimer = 0;
+    harp.autoStep = 0;
+    syncHarpButtonText();
+  }
+
+  function syncHarpButtonText() {
+    const song = HARP_SONGS[harp.songIdx];
+    const autoBtn = document.getElementById('btnHarpAuto');
+    const guideBtn = document.getElementById('btnTwinkle');
+    autoBtn.textContent = harp.autoPlay ? '⏸ 暂停演奏' : '▶ 自动演奏';
+    autoBtn.classList.toggle('active', harp.autoPlay);
+    autoBtn.classList.toggle('secondary', !harp.autoPlay && harp.guideOn);
+    guideBtn.textContent = harp.guideOn ? `⏹ 停止《${song.name}》` : `🎵 跟弹《${song.name}》`;
+    guideBtn.classList.toggle('active', harp.guideOn);
+    guideBtn.classList.toggle('secondary', !harp.guideOn);
+  }
+
+  function triggerHarpTier(tier, opts = {}) {
     if (tier < 0 || tier > 6) return;
     const noteIdx = 6 - tier;
-    playNote(SCALE_FREQS[noteIdx], 0.65, 0.1, 'sine');
-    document.getElementById('harpNoteLabel').textContent = `🎵 弹奏：${SCALE_NAMES[noteIdx]}`;
+    const dur = opts.durSec || 0.65;
+    playNote(SCALE_FREQS[noteIdx], Math.max(0.42, Math.min(1.15, dur * 1.15)), opts.fromAuto ? 0.088 : 0.1, 'sine');
+    harp.activeTier = tier;
+    harp.activeGlow = 1;
+
+    if (opts.fromAuto) {
+      const song = HARP_SONGS[harp.songIdx];
+      document.getElementById('harpNoteLabel').textContent = `🎶 自动演奏《${song.name}》· ${SCALE_NAMES[noteIdx]}`;
+    } else {
+      document.getElementById('harpNoteLabel').textContent = `🎵 弹奏：${SCALE_NAMES[noteIdx]}`;
+    }
+
+    const theme = THEMES[state.themeIndex];
     charms.forEach((c) => {
       if (c.tier === tier) {
-        c.squishVel += 0.45;
+        c.squishVel += opts.fromAuto ? 0.52 : 0.45;
         c.glowBoost = 1;
-        c.vy -= 4;
+        c.vy -= opts.fromAuto ? 5.2 : 4;
       }
     });
-    if (harp.guideOn) {
+
+    if (opts.fromAuto) {
+      const ty = harp.tierY[tier] || (window.innerHeight * 0.5);
+      spawnBurst(window.innerWidth * 0.5 + (Math.random() - 0.5) * 140, ty, noteIdx % 2 === 0 ? theme.accentLight : theme.accent, 6);
+    }
+
+    if (harp.guideOn && !opts.fromAuto) {
       const song = HARP_SONGS[harp.songIdx];
-      const targetNote = song.notes[harp.step];
+      const playable = getPlayableNotes(song);
+      const targetNote = playable[harp.step];
       if (noteIdx === targetNote) {
         harp.step++;
-        if (harp.step >= song.notes.length) {
+        if (harp.step >= playable.length) {
           harp.step = 0;
           harp.songIdx = (harp.songIdx + 1) % HARP_SONGS.length;
           playFanfare();
           showToast(`🎉 完美弹完《${song.name}》！下一首：《${HARP_SONGS[harp.songIdx].name}》`);
           syncHarpButtonText();
-          spawnBurst(window.innerWidth / 2, window.innerHeight / 2, THEMES[state.themeIndex].accent, 34);
+          spawnBurst(window.innerWidth / 2, window.innerHeight / 2, theme.accent, 34);
         }
       }
+    }
+  }
+
+  function advanceHarpAuto(dt) {
+    if (!harp.autoPlay || state.mode !== 'harp' || anyModalOpen()) return;
+    harp.autoTimer -= dt;
+    if (harp.autoTimer > 0) return;
+
+    const song = HARP_SONGS[harp.songIdx];
+    const beatSec = 60 / song.bpm;
+    const [noteIdx, beats] = song.seq[harp.autoStep];
+    const stepDur = beats * beatSec;
+
+    if (noteIdx >= 0) {
+      triggerHarpTier(6 - noteIdx, { fromAuto: true, durSec: stepDur });
+    }
+    harp.autoTimer = stepDur;
+    harp.autoStep++;
+
+    if (harp.autoStep >= song.seq.length) {
+      harp.autoStep = 0;
+      harp.songIdx = (harp.songIdx + 1) % HARP_SONGS.length;
+      harp.autoTimer += 0.7; // gentle pause between songs
+      syncHarpButtonText();
+      showToast(`🎶 自动切换到《${HARP_SONGS[harp.songIdx].name}》`);
     }
   }
 
@@ -2147,11 +2486,18 @@
     ctx.restore();
   }
 
+  function getHarpTargetTier() {
+    if (harp.guideOn) {
+      const playable = getPlayableNotes(HARP_SONGS[harp.songIdx]);
+      const targetNote = playable[harp.step];
+      return targetNote >= 0 ? (6 - targetNote) : -1;
+    }
+    return -1;
+  }
+
   function drawHarpStrings(cx, cy, zoom, cosY, sinY, cosX, sinX, theme) {
     if (state.mode !== 'harp') return;
-    const song = HARP_SONGS[harp.songIdx];
-    const targetNote = harp.guideOn ? song.notes[harp.step] : -1;
-    const targetTier = targetNote >= 0 ? (6 - targetNote) : -1;
+    const targetTier = getHarpTargetTier();
     const w = window.innerWidth;
     ctx.save();
     for (let tier = 0; tier < 7; tier++) {
@@ -2160,9 +2506,10 @@
       const ty = proj.sy;
       harp.tierY[tier] = ty;
       const isTarget = tier === targetTier;
-      ctx.strokeStyle = isTarget ? theme.accent : 'rgba(255,255,255,0.16)';
-      ctx.globalAlpha = isTarget ? 0.88 : 0.58;
-      ctx.lineWidth = isTarget ? 2.8 : 1;
+      const isPulse = tier === harp.activeTier && harp.activeGlow > 0.05;
+      ctx.strokeStyle = (isTarget || isPulse) ? (isPulse ? theme.accentLight : theme.accent) : 'rgba(255,255,255,0.16)';
+      ctx.globalAlpha = isPulse ? (0.45 + harp.activeGlow * 0.55) : (isTarget ? 0.88 : 0.56);
+      ctx.lineWidth = isPulse ? (1.6 + harp.activeGlow * 2.8) : (isTarget ? 2.8 : 1);
       ctx.beginPath();
       ctx.moveTo(64, ty);
       ctx.lineTo(w - 18, ty);
@@ -2173,24 +2520,22 @@
 
   function drawHarpPills(theme) {
     if (state.mode !== 'harp') return;
-    const song = HARP_SONGS[harp.songIdx];
-    const targetNote = harp.guideOn ? song.notes[harp.step] : -1;
-    const targetTier = targetNote >= 0 ? (6 - targetNote) : -1;
+    const targetTier = getHarpTargetTier();
     ctx.save();
     for (let tier = 0; tier < 7; tier++) {
       const ty = harp.tierY[tier];
-      const isTarget = tier === targetTier;
-      const pillW = isTarget ? 54 : 44;
+      const isLit = tier === targetTier || (tier === harp.activeTier && harp.activeGlow > 0.25);
+      const pillW = isLit ? 54 : 44;
       const pillH = 22;
-      ctx.fillStyle = isTarget ? theme.accent : 'rgba(10, 16, 26, 0.88)';
-      ctx.strokeStyle = isTarget ? theme.accentLight : 'rgba(255, 255, 255, 0.2)';
+      ctx.fillStyle = isLit ? theme.accent : 'rgba(10, 16, 26, 0.88)';
+      ctx.strokeStyle = isLit ? theme.accentLight : 'rgba(255, 255, 255, 0.2)';
       ctx.lineWidth = 1;
       drawRoundRect(ctx, 10, ty - pillH / 2, pillW, pillH, 11);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = isTarget ? theme.accentInk : 'rgba(248, 250, 252, 0.92)';
-      ctx.font = isTarget ? '800 11px sans-serif' : '600 10.5px sans-serif';
+      ctx.fillStyle = isLit ? theme.accentInk : 'rgba(248, 250, 252, 0.92)';
+      ctx.font = isLit ? '800 11px sans-serif' : '600 10.5px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(SCALE_NAMES[6 - tier], 10 + pillW / 2, ty + 0.5);
@@ -2232,6 +2577,8 @@
     if (!state.pointerDown) {
       if (state.autoRotate && state.mode === 'free' && !prefersReducedMotion) {
         state.rotY += 0.23 * dt;
+      } else if (harp.autoPlay && state.mode === 'harp' && !prefersReducedMotion && !anyModalOpen()) {
+        state.rotY += 0.14 * dt;
       }
       state.rotY += state.velY * dt60;
       state.rotX += state.velX * dt60;
@@ -2244,6 +2591,8 @@
     if (state.windTime > 0) state.windTime = Math.max(0, state.windTime - dt);
     if (state.dropTime > 0) state.dropTime = Math.max(0, state.dropTime - dt);
     if (state.burstTime > 0) state.burstTime = Math.max(0, state.burstTime - dt);
+    if (harp.activeGlow > 0) harp.activeGlow = Math.max(0, harp.activeGlow - 2.2 * dt);
+    advanceHarpAuto(dt);
 
     // Pause-aware Whack timers driven strictly by dt
     if (whack.running && !anyModalOpen()) {
@@ -2733,6 +3082,7 @@
     state.mode = mode;
     stopWhackGame();
     stopMatchTimer();
+    stopHarpAuto();
     lastMainTs = performance.now();
 
     document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
@@ -2826,13 +3176,359 @@
 
   document.getElementById('btnWhackStart').addEventListener('click', startWhackGame);
 
+  document.getElementById('btnHarpAuto').addEventListener('click', () => {
+    initAudio();
+    harp.autoPlay = !harp.autoPlay;
+    if (harp.autoPlay) {
+      harp.guideOn = false;
+      harp.autoStep = 0;
+      harp.autoTimer = 0.05;
+      const song = HARP_SONGS[harp.songIdx];
+      showToast(`🎶 自动八音盒启动：《${song.name}》`);
+      if (!state.audioOn) showToast('🎶 灯光秀已开启（右上角可开声音）');
+    } else {
+      document.getElementById('harpNoteLabel').textContent = '🎹 已暂停，划过树层可自由弹奏';
+      showToast('⏸ 已暂停自动演奏');
+    }
+    syncHarpButtonText();
+  });
+
+  document.getElementById('btnHarpSong').addEventListener('click', () => {
+    harp.songIdx = (harp.songIdx + 1) % HARP_SONGS.length;
+    harp.step = 0;
+    harp.autoStep = 0;
+    harp.autoTimer = 0.06;
+    syncHarpButtonText();
+    const song = HARP_SONGS[harp.songIdx];
+    if (harp.guideOn) {
+      document.getElementById('harpNoteLabel').textContent = `✨ 跟弹《${song.name}》：请点左侧高亮音阶`;
+    } else if (!harp.autoPlay) {
+      document.getElementById('harpNoteLabel').textContent = `🎹 当前曲目：《${song.name}》，点自动演奏或跟弹`;
+    }
+    showToast(`⏭ 已切换曲目：《${song.name}》`);
+    playBoing(harp.songIdx + 2);
+  });
+
   document.getElementById('btnTwinkle').addEventListener('click', () => {
     harp.guideOn = !harp.guideOn;
+    if (harp.guideOn) harp.autoPlay = false;
     harp.step = 0;
     syncHarpButtonText();
     const song = HARP_SONGS[harp.songIdx];
+    document.getElementById('harpNoteLabel').textContent = harp.guideOn
+      ? `✨ 跟弹《${song.name}》：请点左侧高亮音阶`
+      : '🎹 划过树层自由弹奏，或开启自动八音盒';
     showToast(harp.guideOn ? `✨ 跟着左侧亮条依次点击，弹出《${song.name}》！` : '已切回自由弹奏');
     playBoing(0);
+  });
+
+  // ==========================================
+  // Feature #7: Sticker & Avatar Maker (512x512 PNG)
+  // ==========================================
+  const STICKER_BGS = [
+    { id: 'forest', name: '星夜金辉', c1: '#11423e', c2: '#051114', glow: 'rgba(250, 204, 21, 0.36)', accent: '#facc15', textCol: '#fef9c3', pillBg: 'rgba(10, 18, 26, 0.82)', isLight: false },
+    { id: 'aurora', name: '极光幻蓝', c1: '#12335e', c2: '#060f24', glow: 'rgba(56, 189, 248, 0.38)', accent: '#38bdf8', textCol: '#e0f2fe', pillBg: 'rgba(7, 16, 36, 0.84)', isLight: false },
+    { id: 'sakura', name: '樱粉甜心', c1: '#592045', c2: '#1f081a', glow: 'rgba(244, 114, 182, 0.42)', accent: '#f9a8d4', textCol: '#fce7f3', pillBg: 'rgba(36, 10, 28, 0.82)', isLight: false },
+    { id: 'amber',  name: '暖冬琥珀', c1: '#523012', c2: '#1a0d05', glow: 'rgba(251, 146, 60, 0.38)', accent: '#fdba74', textCol: '#ffedd5', pillBg: 'rgba(32, 16, 6, 0.82)', isLight: false },
+    { id: 'cream',  name: '纯净奶白', c1: '#fffdf7', c2: '#f5efe2', glow: 'rgba(251, 191, 36, 0.24)', accent: '#f59e0b', textCol: '#451a03', pillBg: 'rgba(255, 255, 255, 0.92)', isLight: true },
+    { id: 'transparent', name: '透明底', isTransparent: true, accent: '#facc15', textCol: '#111827', pillBg: 'rgba(255, 255, 255, 0.96)', isLight: true }
+  ];
+  const STICKER_PRESETS = ['收到！', '晚安💤', '欧皇附体', '好困呀', '贴贴✨', '加油呀'];
+
+  const stk = {
+    key: 'peace',
+    bgId: 'forest',
+    style: 'card', // 'card' | 'circle' | 'sticker'
+    text: '收到！',
+    inited: false
+  };
+
+  function drawSparkleStar(c, x, y, r, color) {
+    c.save();
+    c.translate(x, y);
+    c.fillStyle = color;
+    c.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const rad = i % 2 === 0 ? r : r * 0.28;
+      const ang = (i * Math.PI) / 4 - Math.PI / 2;
+      if (i === 0) c.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+      else c.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+    }
+    c.closePath();
+    c.fill();
+    c.restore();
+  }
+
+  function renderStickerCanvas() {
+    const cv = document.getElementById('stickerCanvas');
+    const c = cv.getContext('2d');
+    const S = 512;
+    c.clearRect(0, 0, S, S);
+
+    const bg = STICKER_BGS.find((b) => b.id === stk.bgId) || STICKER_BGS[0];
+    const isCircle = stk.style === 'circle';
+    const isDieCut = stk.style === 'sticker';
+    const caption = stk.text.trim();
+
+    c.save();
+    if (isCircle) {
+      c.beginPath();
+      c.arc(S / 2, S / 2, S * 0.46, 0, Math.PI * 2);
+      c.closePath();
+      c.clip();
+    } else if (stk.style === 'card' && !bg.isTransparent) {
+      drawRoundRect(c, 16, 16, S - 32, S - 32, 68);
+      c.clip();
+    }
+
+    // Background fill
+    if (!bg.isTransparent && !isDieCut) {
+      const grad = c.createRadialGradient(S / 2, S * 0.38, 24, S / 2, S / 2, S * 0.65);
+      grad.addColorStop(0, bg.c1);
+      grad.addColorStop(1, bg.c2);
+      c.fillStyle = grad;
+      c.fillRect(0, 0, S, S);
+
+      const halo = c.createRadialGradient(S / 2, S * 0.46, 10, S / 2, S * 0.46, S * 0.42);
+      halo.addColorStop(0, bg.glow);
+      halo.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = halo;
+      c.fillRect(0, 0, S, S);
+
+      drawSparkleStar(c, 106, 128, 20, bg.accent);
+      drawSparkleStar(c, 412, 114, 15, bg.isLight ? '#fbbf24' : '#ffffff');
+      drawSparkleStar(c, 396, 260, 11, bg.accent);
+      drawSparkleStar(c, 118, 286, 12, bg.isLight ? '#f472b6' : '#ffffff');
+    } else if (isDieCut && !bg.isTransparent) {
+      // Soft tinted backdrop behind die-cut sticker
+      const grad = c.createRadialGradient(S / 2, S * 0.45, 20, S / 2, S / 2, S * 0.62);
+      grad.addColorStop(0, bg.c1);
+      grad.addColorStop(1, bg.c2);
+      c.fillStyle = grad;
+      drawRoundRect(c, 16, 16, S - 32, S - 32, 68);
+      c.fill();
+    }
+
+    // Compute figurine placement
+    const img = CHARM_IMGS[stk.key];
+    const meta = CHARM_META[stk.key] || { aspect: 0.6 };
+    const maxH = caption ? (isCircle ? 320 : 344) : (isCircle ? 380 : 410);
+    let drawH = maxH;
+    let drawW = drawH * meta.aspect;
+    if (drawW > 320) {
+      const s = 320 / drawW;
+      drawW *= s;
+      drawH *= s;
+    }
+    const ix = (S - drawW) / 2;
+    const iy = caption ? (isCircle ? 48 : 34) : (S - drawH) / 2;
+
+    if (img && img.complete && img.naturalWidth > 0) {
+      if (isDieCut) {
+        // True crisp white die-cut sticker border using offscreen tinted silhouette
+        const sil = document.createElement('canvas');
+        sil.width = Math.ceil(drawW + 40);
+        sil.height = Math.ceil(drawH + 40);
+        const sctx = sil.getContext('2d');
+        sctx.drawImage(img, 20, 20, drawW, drawH);
+        sctx.globalCompositeOperation = 'source-in';
+        sctx.fillStyle = '#ffffff';
+        sctx.fillRect(0, 0, sil.width, sil.height);
+
+        const outlineR = 12;
+        const steps = 16;
+        c.save();
+        c.shadowColor = 'rgba(0,0,0,0.28)';
+        c.shadowBlur = 16;
+        c.shadowOffsetY = 6;
+        for (let i = 0; i < steps; i++) {
+          const a = (i / steps) * Math.PI * 2;
+          c.drawImage(sil, ix - 20 + Math.cos(a) * outlineR, iy - 20 + Math.sin(a) * outlineR);
+        }
+        c.restore();
+      }
+      c.drawImage(img, ix, iy, drawW, drawH);
+    } else if (img) {
+      img.onload = renderStickerCanvas;
+    }
+
+    // Caption pill / die-cut sticker text
+    if (caption) {
+      c.font = '800 44px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif';
+      const maxTextW = isCircle ? 300 : 390;
+      let fontSize = 44;
+      while (fontSize > 24 && c.measureText(caption).width > maxTextW) {
+        fontSize -= 2;
+        c.font = `800 ${fontSize}px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif`;
+      }
+      const tw = c.measureText(caption).width;
+      const cy = isCircle ? 412 : 424;
+
+      if (isDieCut) {
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.lineJoin = 'round';
+        c.lineWidth = 18;
+        c.strokeStyle = '#ffffff';
+        c.strokeText(caption, S / 2, cy);
+        c.fillStyle = bg.isTransparent ? '#1e293b' : (bg.isLight ? bg.textCol : '#1e293b');
+        c.fillText(caption, S / 2, cy);
+      } else {
+        const bw = tw + 56;
+        const bh = Math.max(66, fontSize + 28);
+        const bx = (S - bw) / 2;
+        const by = cy - bh / 2;
+        c.fillStyle = bg.pillBg;
+        c.strokeStyle = bg.accent;
+        c.lineWidth = 4;
+        drawRoundRect(c, bx, by, bw, bh, bh / 2);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = bg.textCol;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillText(caption, S / 2, cy + 2);
+      }
+    }
+
+    c.restore();
+
+    // Outer glowing ring for circle avatar or card frame
+    if (isCircle) {
+      c.save();
+      c.strokeStyle = bg.accent;
+      c.lineWidth = 10;
+      c.beginPath();
+      c.arc(S / 2, S / 2, S * 0.46, 0, Math.PI * 2);
+      c.stroke();
+      c.restore();
+    } else if (stk.style === 'card' && !bg.isTransparent) {
+      c.save();
+      c.strokeStyle = bg.accent;
+      c.globalAlpha = 0.72;
+      c.lineWidth = 6;
+      drawRoundRect(c, 18, 18, S - 36, S - 36, 66);
+      c.stroke();
+      c.restore();
+    }
+  }
+
+  function initStickerMakerUI() {
+    if (stk.inited) return;
+    stk.inited = true;
+
+    const charsWrap = document.getElementById('stkChars');
+    CHARM_KEYS.forEach((k) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stk-char-btn' + (k === stk.key ? ' active' : '');
+      btn.dataset.key = k;
+      btn.title = CHARM_LABELS[k];
+      btn.setAttribute('aria-label', `选择${CHARM_LABELS[k]}`);
+      const im = document.createElement('img');
+      im.src = CHARM_SRCS[k];
+      im.alt = CHARM_LABELS[k];
+      btn.appendChild(im);
+      btn.addEventListener('click', () => {
+        stk.key = k;
+        charsWrap.querySelectorAll('.stk-char-btn').forEach((b) => b.classList.toggle('active', b.dataset.key === k));
+        playBoing(CHARM_KEYS.indexOf(k) % 6);
+        renderStickerCanvas();
+      });
+      charsWrap.appendChild(btn);
+    });
+
+    const bgsWrap = document.getElementById('stkBgs');
+    STICKER_BGS.forEach((bg) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'stk-bg-btn' + (bg.id === stk.bgId ? ' active' : '');
+      btn.dataset.bg = bg.id;
+      btn.title = bg.name;
+      btn.setAttribute('aria-label', `背景：${bg.name}`);
+      if (!bg.isTransparent) {
+        btn.style.background = `radial-gradient(circle at 35% 30%, ${bg.c1}, ${bg.c2})`;
+      }
+      btn.addEventListener('click', () => {
+        stk.bgId = bg.id;
+        bgsWrap.querySelectorAll('.stk-bg-btn').forEach((b) => b.classList.toggle('active', b.dataset.bg === bg.id));
+        playBoing(3);
+        renderStickerCanvas();
+      });
+      bgsWrap.appendChild(btn);
+    });
+
+    document.querySelectorAll('#stkStyles .stk-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        stk.style = chip.dataset.style;
+        document.querySelectorAll('#stkStyles .stk-chip').forEach((c) => c.classList.toggle('active', c.dataset.style === stk.style));
+        playBoing(2);
+        renderStickerCanvas();
+      });
+    });
+
+    const presetsWrap = document.getElementById('stkPresets');
+    const txtInput = document.getElementById('stickerTextInput');
+    STICKER_PRESETS.forEach((preset) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'stk-chip';
+      chip.textContent = preset;
+      chip.addEventListener('click', () => {
+        stk.text = preset;
+        txtInput.value = preset;
+        playBoing(4);
+        renderStickerCanvas();
+      });
+      presetsWrap.appendChild(chip);
+    });
+
+    txtInput.addEventListener('input', () => {
+      stk.text = txtInput.value.slice(0, 14);
+      renderStickerCanvas();
+    });
+
+    document.getElementById('btnStickerClear').addEventListener('click', () => {
+      stk.text = '';
+      txtInput.value = '';
+      playBoing(1);
+      renderStickerCanvas();
+    });
+
+    document.getElementById('btnStickerRandom').addEventListener('click', () => {
+      stk.key = CHARM_KEYS[Math.floor(Math.random() * CHARM_KEYS.length)];
+      const randBg = STICKER_BGS[Math.floor(Math.random() * STICKER_BGS.length)];
+      stk.bgId = randBg.id;
+      stk.text = STICKER_PRESETS[Math.floor(Math.random() * STICKER_PRESETS.length)];
+      txtInput.value = stk.text;
+      charsWrap.querySelectorAll('.stk-char-btn').forEach((b) => b.classList.toggle('active', b.dataset.key === stk.key));
+      bgsWrap.querySelectorAll('.stk-bg-btn').forEach((b) => b.classList.toggle('active', b.dataset.bg === stk.bgId));
+      playFanfare();
+      renderStickerCanvas();
+    });
+
+    document.getElementById('btnStickerSave').addEventListener('click', () => {
+      renderStickerCanvas();
+      playBoing(6);
+      try {
+        const cv = document.getElementById('stickerCanvas');
+        const link = document.createElement('a');
+        link.download = `mochi-sticker-${stk.key}-${Date.now()}.png`;
+        link.href = cv.toDataURL('image/png');
+        link.click();
+        showToast('💾 已导出 512×512 高清表情包 PNG');
+      } catch (e) {
+        showToast('导出失败，可长按预览图保存');
+      }
+    });
+  }
+
+  document.getElementById('btnOpenSticker').addEventListener('click', () => {
+    initStickerMakerUI();
+    renderStickerCanvas();
+    document.getElementById('stickerModal').classList.add('open');
+    playBoing(4);
   });
 
   document.getElementById('btnMatchSize').addEventListener('click', () => {
